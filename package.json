@@ -49,6 +49,7 @@
     "build:web": "vite build",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
     "demo": "node dist/cli.js demo",
+    "lab": "node recipes/badges/start.mjs",
     "start": "node dist/cli.js up",
     "dev": "npm run build:node && node scripts/develop.mjs",
     "test": "npm run build && npm run test:unit && npm run test:e2e",

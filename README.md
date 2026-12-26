@@ -52,6 +52,12 @@ Releases are distributed on GitHub. This project has not published the unscoped 
 
 </details>
 
+## Try two real Git repositories
+
+How can a failed build get a green badge? One API branch adds individual checks. A dashboard branch reads only the first result. Each works against main.
+
+After building from the `main` source checkout, run **`npm run lab`**. The [build badge lab](recipes/badges/README.md) creates two local repositories and three linked worktrees with real commits. Open **Matrix** to inspect the failure, then switch the Dashboard to `fix/overall`. Run `npm run lab -- --python python3` to serve the API with Python alongside the Node dashboard.
+
 ## Use your own app
 
 ### Three local servers, one command

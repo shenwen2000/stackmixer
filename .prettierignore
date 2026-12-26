@@ -2,6 +2,7 @@ dist
 release
 .tmp
 .stackmixer
+.stackmixer-badges
 node_modules
 test-results
 playwright-report

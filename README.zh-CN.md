@@ -40,6 +40,18 @@ npm run demo
 npm install -g https://github.com/shenwen2000/stackmixer/releases/download/v0.1.0/stackmixer-0.1.0.tgz
 ```
 
+## 用两个真实 Git 仓库复现故障
+
+构建明明失败了，为什么徽章却是绿色？API 分支新增了每项检查的结果，前端分支只读第一项。编译成功、测试失败时，两个分支各自搭配主线都正常，组合起来就会报错。
+
+在 `main` 分支按上面的步骤从源码构建后，运行 **`npm run lab`**。这个[双仓库示例](recipes/badges/README.md)使用 Git 创建两个本地仓库和三个关联工作树。也可以运行 `npm run lab -- --python python3`，让 Python 提供 API、Node 提供前端。在 Windows 上可将 `python3` 换成 `python` 或解释器路径。
+
+1. 打开「组合矩阵」，检查唯一的红格。两次请求都返回 200，但徽章状态断言失败。
+2. 回到「组合面板」，在两个预览中点击「加载」。右侧徽章错误地显示 `passed`，下方的构建状态仍是 `Overall failed`。
+3. 只把 Candidate 的 Dashboard 切到 `fix/overall`。徽章正确显示 `failed`，再次运行检查就会通过。可在「工作树」查看实际分支和提交。
+
+在终端按回车或 Ctrl+C 停止双仓库示例。终端打印的临时目录会保留，方便检查每个提交或自行修改代码。
+
 ## 接入正在运行的前后端
 
 假设前端在 5173 端口，两个 API 分别在 3100 和 3101 端口。确保前端使用 `/api/cart` 等同源相对路径。

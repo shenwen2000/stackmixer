@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: npm run test:unit
+        env:
+          STACKMIXER_TEST_PYTHON: ${{ runner.os == 'Windows' && 'python' || 'python3' }}
       - run: npm run test:pack
       - if: runner.os == 'Linux'
         run: npm run format:check
