@@ -1,0 +1,486 @@
+@media (min-width: 1650px) {
+  .shell {
+    --rail-width: 238px;
+  }
+  .content {
+    padding-top: 38px;
+  }
+  .mix-grid:has(> article:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1200px) {
+  .shell {
+    --rail-width: 194px;
+  }
+  .topbar {
+    padding: 0 22px;
+  }
+  .content {
+    padding: 26px 24px 44px;
+  }
+  .mix-grid {
+    gap: 15px;
+  }
+  .mix-card > header {
+    padding: 15px 16px;
+  }
+  .mix-card .mix-routes {
+    padding: 0 16px 8px;
+  }
+  .mix-card > footer {
+    padding: 10px 16px;
+  }
+  .embed,
+  .unloaded {
+    margin: 0 15px 7px;
+    height: 123px;
+  }
+  .service-line {
+    grid-template-columns: minmax(105px, 1fr) 110px 148px 58px 135px;
+  }
+  .mix-id {
+    gap: 9px;
+  }
+  .preview-link code {
+    font-size: 10.5px;
+  }
+  .nav-item {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 1000px) {
+  .shell {
+    --rail-width: 0px;
+    --top: 55px;
+  }
+  aside {
+    display: none;
+    width: 228px;
+    box-shadow: 0 3px 24px #10132618;
+  }
+  aside.open {
+    display: flex;
+  }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #10132c55;
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+  .topbar {
+    padding: 0 18px;
+  }
+  .content {
+    padding: 24px 22px 44px;
+  }
+  .page-title .actions {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 815px) {
+  .page-title {
+    flex-wrap: wrap;
+  }
+  .search-shortcut {
+    background: none;
+    width: auto;
+    padding: 7px;
+    border: 0;
+  }
+  .search-shortcut span,
+  .search-shortcut kbd,
+  .divider {
+    display: none;
+  }
+  .mix-card > header {
+    padding: 13px;
+  }
+  .mix-card > header h2 {
+    font-size: 14px;
+  }
+  .mix-card > header .actions {
+    gap: 0;
+  }
+  .mix-card > header .icon-btn {
+    width: 26px;
+  }
+  .mix-symbol {
+    width: 30px;
+    height: 30px;
+  }
+  .mix-routes {
+    padding: 0 13px 6px;
+  }
+  .mix-id {
+    gap: 8px;
+  }
+  .route-pick {
+    min-width: 126px;
+  }
+  .embed,
+  .unloaded {
+    margin: 0 12px 7px;
+    height: 115px;
+  }
+  .unloaded {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .finding-body > div {
+    gap: 8px;
+  }
+  .finding {
+    padding: 16px;
+    gap: 10px;
+  }
+  .service-line {
+    grid-template-columns: 1fr 108px 140px;
+    padding: 12px 16px;
+  }
+  .service-line > .muted,
+  .service-line > .upstream {
+    display: none;
+  }
+  .tree {
+    grid-template-columns: 1fr auto auto;
+  }
+  .tree > code {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .axes header {
+    gap: 10px;
+  }
+  .axes header .muted {
+    width: 100%;
+  }
+  .axis h3 {
+    width: 130px;
+  }
+  .page-title h1 {
+    font-size: 25px;
+  }
+  .browser iframe {
+    height: 390px;
+  }
+}
+@media (max-width: 710px) {
+  .topbar {
+    padding: 0 11px;
+    gap: 3px;
+  }
+  .crumb {
+    gap: 6px;
+    max-width: calc(100vw - 185px);
+  }
+  .crumb span,
+  .crumb svg + strong + svg,
+  .support,
+  .demo-tag {
+    display: none;
+  }
+  .content {
+    padding: 21px 16px 42px;
+  }
+  .page-title {
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .page-title .actions {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .page-title h1 {
+    font-size: 24px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .btn {
+    height: 34px;
+    padding: 0 11px;
+    gap: 6px;
+  }
+  .board-tools {
+    gap: 7px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .board-tools > span:first-child {
+    display: none;
+  }
+  .board-tools .choice {
+    max-width: calc(100% - 115px);
+    flex: 1;
+  }
+  .board-tools .text {
+    font-size: 12px;
+  }
+  .mix-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .mix-card > header {
+    padding: 15px;
+  }
+  .mix-card > header h2 {
+    font-size: 16px;
+  }
+  .mix-id {
+    gap: 10px;
+  }
+  .mix-symbol {
+    width: 33px;
+    height: 33px;
+  }
+  .mix-card > header .icon-btn {
+    width: 29px;
+  }
+  .mix-card .mix-routes {
+    padding: 0 15px 6px;
+  }
+  .route-row {
+    height: 48px;
+  }
+  .mix-card > footer {
+    padding: 11px 15px;
+  }
+  .embed,
+  .unloaded {
+    margin: 0 14px 5px;
+    height: 120px;
+  }
+  .finding {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    padding: 15px;
+  }
+  .finding .btn {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+  }
+  .alert-icon {
+    min-width: 28px;
+    height: 28px;
+  }
+  .finding h3 {
+    line-height: 1.42;
+  }
+  .recent-row {
+    grid-template-columns: 44px minmax(0, 1fr) 29px 51px;
+    gap: 5px;
+    padding: 12px;
+    font-size: 11px;
+  }
+  .recent-row code {
+    font-size: 11px;
+  }
+  .recent-row code:nth-child(3) {
+    display: none;
+  }
+  .mix-card > header .actions {
+    gap: 0;
+  }
+  .service-block > header {
+    padding: 13px 14px;
+    flex-wrap: wrap;
+  }
+  .service-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .service-line > .actions {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+  .service-line > .badge {
+    justify-self: end;
+  }
+  .service-line > .upstream {
+    display: flex;
+  }
+  .service-line .problem {
+    grid-row: 3;
+  }
+  .process-actions > .icon-btn {
+    width: 28px;
+  }
+  .recipe,
+  .guide article {
+    padding: 16px;
+  }
+  .recipe .actions {
+    margin-left: auto;
+  }
+  .recipe li {
+    grid-template-columns: 18px 42px 1fr;
+    gap: 9px;
+  }
+  .recipe li span:nth-child(4),
+  .recipe li span:last-child {
+    display: none;
+  }
+  .recipe li code {
+    font-size: 11px;
+  }
+  .axes,
+  .matrix-result {
+    padding: 14px;
+  }
+  .axis h3,
+  .axis > div,
+  .axes header label {
+    width: 100%;
+  }
+  .axes header .choice {
+    flex: 1;
+  }
+  .axis > div {
+    gap: 7px;
+  }
+  .axis .chip {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .section-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .matrix-summary .muted,
+  .frontier-row .result-line {
+    margin-left: 0;
+  }
+  .toolbar > .filter {
+    flex: 1 0 100%;
+  }
+  .toolbar {
+    gap: 7px;
+  }
+  .toolbar .choice {
+    max-width: 47%;
+  }
+  .modal {
+    width: 95vw;
+  }
+  .dialog-inner {
+    padding: 18px;
+  }
+  .variants button {
+    gap: 8px;
+    padding: 10px;
+  }
+  .variants .badge {
+    font-size: 10px;
+  }
+  .dialog-actions .spacer {
+    display: none;
+  }
+  .step-detail summary {
+    gap: 6px;
+    padding: 10px;
+  }
+  .step-detail summary small {
+    display: none;
+  }
+  .request-path {
+    padding: 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .tree {
+    grid-template-columns: 1fr auto;
+  }
+  .tree > span {
+    grid-row: 3;
+  }
+  .tree > button {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .board-tools .text {
+    display: none;
+  }
+  .mix-card > header .actions .icon-btn {
+    width: 26px;
+  }
+  .page-title > .actions > .choice {
+    max-width: 100%;
+  }
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-detail[open] > div {
+    padding: 11px;
+  }
+  .variants button > svg:first-child {
+    display: none;
+  }
+  .pairs > div,
+  .assertion {
+    font-size: 12px;
+  }
+  .editor {
+    font-size: 11px;
+  }
+  .terminal > div:not(.empty) {
+    grid-template-columns: 64px 1fr 54px;
+    gap: 5px;
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+  .terminal code {
+    grid-column: 1/-1;
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  .content {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+  .mix-id .mix-symbol {
+    display: none;
+  }
+  .preview-link code {
+    font-size: 10px;
+  }
+  .route-row > div {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .route-pick {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .route-pick code {
+    font-size: 11px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .action {
+    flex-wrap: wrap;
+  }
+  .result-line {
+    gap: 4px;
+  }
+  .choice select {
+    padding-left: 8px;
+  }
+  .edit-routes > div {
+    padding: 7px;
+  }
+}

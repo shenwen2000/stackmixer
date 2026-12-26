@@ -1,0 +1,17 @@
+name: Feature request
+description: Describe a local workflow you want to improve
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to test?
+      description: Which services, branches or test runners are involved?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful result look like?
+      description: A short example, command or screenshot is welcome. Remove private data.
+    validations:
+      required: true

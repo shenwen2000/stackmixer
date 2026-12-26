@@ -1,0 +1,12 @@
+dist
+release
+.tmp
+.stackmixer
+node_modules
+test-results
+playwright-report
+schema.json
+THIRD_PARTY.md
+package-lock.json
+docs/images
+examples/orbit/stackmixer.json

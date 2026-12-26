@@ -1,0 +1,82 @@
+{
+  "name": "stackmixer",
+  "version": "0.1.0",
+  "description": "Test worktrees together before you merge. Compose local services, preview branch combinations and trace requests.",
+  "type": "module",
+  "license": "MIT",
+  "author": "shenwen2000",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenwen2000/stackmixer.git"
+  },
+  "homepage": "https://github.com/shenwen2000/stackmixer#readme",
+  "bugs": {
+    "url": "https://github.com/shenwen2000/stackmixer/issues"
+  },
+  "keywords": [
+    "worktree",
+    "developer-tools",
+    "microservices",
+    "local-development",
+    "ai-agents",
+    "testing",
+    "proxy",
+    "git"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "stackmixer": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": "./schema.json"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "schema.json",
+    "README.zh-CN.md",
+    "THIRD_PARTY.md"
+  ],
+  "scripts": {
+    "build": "npm run build:node && npm run build:web",
+    "build:node": "tsc -p tsconfig.node.json && node scripts/schema.mjs",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "demo": "node dist/cli.js demo",
+    "start": "node dist/cli.js up",
+    "dev": "npm run build:node && node scripts/develop.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test --test-concurrency=3 tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:pack": "node scripts/package-smoke.mjs",
+    "bundle": "npm run build && node scripts/package-smoke.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "showcase": "node scripts/showcase.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "lucide-react": "1.31.0",
+    "prettier": "3.10.3",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "rolldown": "1.6.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "ws": "8.23.2"
+  }
+}

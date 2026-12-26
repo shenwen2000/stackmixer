@@ -1,0 +1,259 @@
+{
+  "$schema": "../../schema.json",
+  "version": 1,
+  "name": "Orbit Supply",
+  "services": [
+    {
+      "id": "storefront",
+      "name": "Storefront",
+      "path": "/",
+      "stripPrefix": false,
+      "variants": [
+        {
+          "id": "main",
+          "label": "main",
+          "command": [
+            "node",
+            "service.mjs",
+            "storefront",
+            "main"
+          ],
+          "health": "/health"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "Catalog",
+      "path": "/api/catalog",
+      "stripPrefix": true,
+      "variants": [
+        {
+          "id": "main",
+          "label": "main",
+          "command": [
+            "node",
+            "service.mjs",
+            "catalog",
+            "main"
+          ],
+          "health": "/health"
+        },
+        {
+          "id": "money",
+          "label": "feat/money",
+          "command": [
+            "node",
+            "service.mjs",
+            "catalog",
+            "money"
+          ],
+          "health": "/health"
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "path": "/api/checkout",
+      "stripPrefix": true,
+      "variants": [
+        {
+          "id": "main",
+          "label": "main",
+          "command": [
+            "node",
+            "service.mjs",
+            "checkout",
+            "main"
+          ],
+          "health": "/health"
+        },
+        {
+          "id": "coupon",
+          "label": "feat/coupon",
+          "command": [
+            "node",
+            "service.mjs",
+            "checkout",
+            "coupon"
+          ],
+          "health": "/health"
+        },
+        {
+          "id": "compat",
+          "label": "fix/units",
+          "command": [
+            "node",
+            "service.mjs",
+            "checkout",
+            "compat"
+          ],
+          "health": "/health"
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "name": "Shipping",
+      "path": "/api/shipping",
+      "stripPrefix": true,
+      "variants": [
+        {
+          "id": "main",
+          "label": "main",
+          "command": [
+            "node",
+            "service.mjs",
+            "shipping",
+            "main"
+          ],
+          "health": "/health"
+        }
+      ]
+    }
+  ],
+  "mixes": [
+    {
+      "id": "baseline",
+      "name": "Baseline",
+      "routes": {
+        "storefront": "main",
+        "catalog": "main",
+        "checkout": "main",
+        "shipping": "main"
+      }
+    },
+    {
+      "id": "combined",
+      "name": "Both branches",
+      "routes": {
+        "storefront": "main",
+        "catalog": "money",
+        "checkout": "coupon",
+        "shipping": "main"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "checkout",
+      "name": "Discounted checkout",
+      "description": "Apply ORBIT20 to a $129 headset. The quote must be 10,320 cents across both money formats.",
+      "steps": [
+        {
+          "name": "Read the headset",
+          "method": "GET",
+          "path": "/api/catalog/orbit-01",
+          "capture": {
+            "product": "$.product"
+          },
+          "expect": [
+            {
+              "op": "status",
+              "value": 200
+            },
+            {
+              "op": "equals",
+              "path": "$.product.sku",
+              "value": "orbit-01"
+            }
+          ]
+        },
+        {
+          "name": "Get standard shipping",
+          "method": "GET",
+          "path": "/api/shipping/standard",
+          "capture": {
+            "shipping": "$.costCents"
+          },
+          "expect": [
+            {
+              "op": "status",
+              "value": 200
+            }
+          ]
+        },
+        {
+          "name": "Apply ORBIT20",
+          "method": "POST",
+          "path": "/api/checkout/quote",
+          "json": {
+            "product": "{{product}}",
+            "shippingCents": "{{shipping}}",
+            "coupon": "ORBIT20"
+          },
+          "expect": [
+            {
+              "op": "status",
+              "value": 200
+            },
+            {
+              "op": "equals",
+              "path": "$.totalCents",
+              "value": 10320
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "name": "Reject an expired coupon",
+      "steps": [
+        {
+          "name": "Read the headset",
+          "method": "GET",
+          "path": "/api/catalog/orbit-01",
+          "capture": {
+            "product": "$.product"
+          },
+          "expect": [
+            {
+              "op": "status",
+              "value": 200
+            }
+          ]
+        },
+        {
+          "name": "Try expired code",
+          "method": "POST",
+          "path": "/api/checkout/quote",
+          "json": {
+            "product": "{{product}}",
+            "shippingCents": 0,
+            "coupon": "EXPIRED"
+          },
+          "expect": [
+            {
+              "op": "status",
+              "value": 422
+            },
+            {
+              "op": "equals",
+              "path": "$.error",
+              "value": "Unknown coupon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "Find a missing product",
+      "steps": [
+        {
+          "name": "Load discontinued product",
+          "method": "GET",
+          "path": "/api/catalog/missing",
+          "expect": [
+            {
+              "op": "status",
+              "value": 404
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
